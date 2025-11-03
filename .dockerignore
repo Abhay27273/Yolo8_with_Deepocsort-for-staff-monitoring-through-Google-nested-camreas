@@ -1,0 +1,66 @@
+# Ignore Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+ENV/
+env/
+counter/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and databases
+*.log
+*.sqlite
+*.db
+
+# Model checkpoints and runs
+runs/
+*.pt
+!yolov8x.pt
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+*.md
+!README.md
+
+# Test files
+*_test.py
+tests/
+
+# Development files
+.env.local
+.env.development
+docker-compose.yml
+
+# Large media files
+*.mp4
+*.avi
+*.mov
+
+# Coverage reports
+htmlcov/
+.coverage
+.pytest_cache/

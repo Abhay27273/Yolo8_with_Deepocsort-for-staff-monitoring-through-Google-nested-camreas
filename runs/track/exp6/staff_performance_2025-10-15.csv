@@ -1,0 +1,1 @@
+staff_id,first_seen,last_seen,session_duration (hours),active_pct,idle_pct,interaction_pct,active_time (s),idle_time (s),interaction_time (s),total_time (s),interaction_count,interaction_duration (s)

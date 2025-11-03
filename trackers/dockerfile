@@ -1,0 +1,49 @@
+# ------------------------------
+# Dockerfile: MediaMTX + Bridge + AI Tracker
+# ------------------------------
+
+# Use official Python base image
+FROM python:3.12-slim
+
+# Set working directory
+WORKDIR /app
+
+# ------------------------------
+# Install dependencies
+# ------------------------------
+# Install ffmpeg (needed for testing streams)
+RUN apt-get update && apt-get install -y \
+    ffmpeg \
+    curl \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# ------------------------------
+# Install MediaMTX
+# ------------------------------
+RUN curl -L https://github.com/bluenviron/mediamtx/releases/latest/download/mediamtx_linux_amd64 -o /usr/local/bin/mediamtx \
+    && chmod +x /usr/local/bin/mediamtx
+
+# ------------------------------
+# Copy bridge and tracker code
+# ------------------------------
+COPY nest_bridge /app/nest_bridge
+COPY tracker /app/tracker
+
+# Install Python dependencies for bridge and tracker
+RUN pip install --no-cache-dir -r nest_bridge/requirements.txt
+RUN pip install --no-cache-dir -r tracker/requirements.txt
+
+# ------------------------------
+# Expose necessary ports
+# ------------------------------
+EXPOSE 8554 8889 8000
+
+# ------------------------------
+# Start all services
+# ------------------------------
+# Use a simple script to start MediaMTX, bridge, and AI tracker
+COPY start_all.sh /app/start_all.sh
+RUN chmod +x /app/start_all.sh
+
+CMD ["/app/start_all.sh"]

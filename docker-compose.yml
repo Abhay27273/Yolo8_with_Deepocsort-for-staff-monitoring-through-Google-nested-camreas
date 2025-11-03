@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  # MediaMTX RTSP Server
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    container_name: mediamtx-server
+    ports:
+      - "8554:8554"  # RTSP
+      - "8889:8889"  # WebRTC
+    restart: unless-stopped
+    networks:
+      - monitoring-network
+
+  # Nest Bridge Service
+  nest-bridge:
+    build:
+      context: ./nest_bridge
+      dockerfile: Dockerfile
+    container_name: nest-bridge
+    environment:
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+      - SDM_PROJECT_ID=${SDM_PROJECT_ID}
+      - RTSP_HOST=mediamtx
+      - RTSP_PORT=8554
+    volumes:
+      - ./nest_bridge/token.json:/app/token.json
+    depends_on:
+      - mediamtx
+    restart: unless-stopped
+    networks:
+      - monitoring-network
+
+  # Streamlit Web Dashboard
+  streamlit-app:
+    build:
+      context: .
+      dockerfile: streamlit_app/Dockerfile
+    container_name: streamlit-dashboard
+    ports:
+      - "8501:8501"  # Streamlit default port
+    environment:
+      - RTSP_SERVER=mediamtx:8554
+    volumes:
+      - ./streamlit_app:/app
+      - ./tracker:/app/tracker
+      - ./yolo:/app/yolo
+      - ./counter:/app/counter
+    depends_on:
+      - nest-bridge
+    restart: unless-stopped
+    networks:
+      - monitoring-network
+    command: streamlit run app.py --server.port=8501 --server.address=0.0.0.0
+
+networks:
+  monitoring-network:
+    driver: bridge
