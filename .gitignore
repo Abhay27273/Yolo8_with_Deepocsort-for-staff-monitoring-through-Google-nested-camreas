@@ -29,3 +29,32 @@ runs/
 # Local config
 *.env
 .env.*
+
+echo "venv/
+__pycache__/
+*.pyd
+*.lib
+*.dll
+*.so
+*.exe
+*.bin
+*.zip
+*.tar
+*.rar
+*.whl
+*.pt
+*.pth
+*.onnx
+*.mp4
+*.avi
+*.mov
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.csv
+*.xlsx
+*.pdf
+*.json
+*.log
+" > .gitignore
